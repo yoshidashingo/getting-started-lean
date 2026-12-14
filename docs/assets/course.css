@@ -1,0 +1,194 @@
+/* バイブコーディング実践入門と同じ、紙色の背景とクレイ色の見出し帯。 */
+[data-md-color-scheme="default"] {
+  --paper: #f9f9f7;
+  --panel: #fcfcfb;
+  --clay: #ebc9b7;
+  --text: #52514e;
+  --ink: #0b0b0b;
+  --muted: #6d6b67;
+  --accent: #a45234;
+  --md-code-hl-keyword-color: #b22032;
+  --md-code-hl-number-color: #0550ae;
+  --md-code-hl-function-color: #953800;
+  color-scheme: light;
+}
+
+[data-md-color-scheme="slate"] {
+  --paper: #151515;
+  --panel: #20201f;
+  --clay: #513127;
+  --text: #c3c2b7;
+  --ink: #f0efec;
+  --muted: #aaa8a1;
+  --accent: #ebac8c;
+  --md-code-hl-keyword-color: #e4a5df;
+  --md-code-hl-number-color: #b5cea8;
+  --md-code-hl-function-color: #dcdcaa;
+  color-scheme: dark;
+}
+
+body[data-md-color-scheme][data-md-color-primary] {
+  --md-text-font-family: Inter, system-ui, "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
+  --md-code-font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --heading: "Source Serif 4", Georgia, "Hiragino Sans", "Noto Sans JP", "Yu Gothic", serif;
+  --line: color-mix(in srgb, var(--ink) 11%, transparent);
+  --wash: color-mix(in srgb, var(--ink) 6%, transparent);
+  --md-default-bg-color: var(--paper);
+  --md-default-fg-color: var(--ink);
+  --md-default-fg-color--light: var(--text);
+  --md-default-fg-color--lighter: var(--muted);
+  --md-default-fg-color--lightest: var(--line);
+  --md-primary-fg-color: var(--paper);
+  --md-primary-bg-color: var(--ink);
+  --md-primary-bg-color--light: var(--text);
+  --md-accent-fg-color: var(--ink);
+  --md-accent-fg-color--transparent: var(--wash);
+  --md-accent-bg-color: var(--paper);
+  --md-typeset-color: var(--text);
+  --md-typeset-a-color: var(--ink);
+  --md-code-fg-color: var(--ink);
+  --md-code-bg-color: var(--panel);
+  --md-footer-bg-color: var(--paper);
+  --md-footer-bg-color--dark: var(--paper);
+  --md-footer-fg-color: var(--ink);
+  --md-footer-fg-color--light: var(--text);
+  --md-footer-fg-color--lighter: var(--muted);
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (min-width: 76.25em) {
+  html { font-size: 125%; }
+  .md-nav--primary > .md-nav__title { display: none; }
+  .md-nav--primary .md-nav__item { padding: 0; }
+  [dir] .md-nav--primary .md-nav__link {
+    padding: 4px 8px;
+    margin: 1px 0;
+    border-radius: 8px;
+  }
+  .md-nav--primary .md-nav__link:hover { background: var(--wash); }
+  .md-nav--primary .md-nav__link--active { background: var(--line); }
+}
+
+.md-grid { max-width: 70rem; }
+.md-header, .md-header--shadow { box-shadow: none; border-bottom: 1px solid var(--line); }
+.md-header__inner { padding-block: .2rem; }
+.md-header__title { font-family: var(--heading); }
+.md-header__title .md-header__topic:first-child { font-weight: 500; }
+.md-header__button.md-logo img { width: 1.4rem; height: 1.4rem; }
+.md-nav { font-size: .7rem; line-height: 1.43; }
+.md-nav__link, .md-source { color: var(--text); }
+.md-nav--secondary .md-nav__title { font-size: .62rem; font-weight: 500; color: var(--muted); }
+.md-footer { border-top: 1px solid var(--line); }
+.md-footer-meta { background: var(--wash); }
+
+@media (min-width: 60em) {
+  .md-search__form, .md-search__form:hover { background: var(--wash); border-radius: 8px; }
+  .md-search__input { color: var(--ink); font-size: .7rem; }
+  .md-search__input::placeholder, .md-search__input + .md-search__icon { color: var(--muted); }
+}
+
+.md-typeset { font-size: .8rem; line-height: 1.625; }
+.md-typeset :is(h1, h2, h3) {
+  color: var(--ink);
+  font-family: var(--heading);
+  font-weight: 500;
+  letter-spacing: -.025em;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+.md-typeset h1 {
+  margin: 0;
+  padding: 1.5rem 1.6rem .5rem;
+  border-radius: 12px 12px 0 0;
+  background: var(--clay);
+  font-size: 1.8rem;
+  font-weight: 400;
+  line-height: 1.35;
+}
+.md-typeset h1 + p {
+  margin: -1px 0 1.6rem;
+  padding: 1px 1.6rem 1.5rem;
+  border-radius: 0 0 12px 12px;
+  background: var(--clay);
+  font-size: .9rem;
+  line-height: 1.56;
+}
+.md-typeset h2 { font-size: 1.1rem; margin: 2rem 0 .75rem; }
+.md-typeset p { margin: .75rem 0; }
+.md-typeset strong { font-weight: 600; color: var(--ink); }
+.md-typeset a:not(.headerlink) {
+  text-decoration: underline;
+  text-decoration-color: var(--muted);
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+.md-typeset a:hover { text-decoration-color: currentColor; }
+.md-typeset :not(pre) > code { background: var(--wash); border-radius: 4px; }
+.md-typeset pre > code, .md-typeset table:not([class]), .shipment {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.md-typeset pre > code { padding: .85rem 2.1rem .85rem 1rem; line-height: 1.65; }
+.md-typeset .md-clipboard { color: var(--muted); }
+.md-typeset .md-typeset__table { display: block; }
+.md-typeset table:not([class]) { width: 100%; display: table; font-size: .72rem; overflow: hidden; }
+.md-typeset table:not([class]) :is(th, td) { padding: .44rem .65rem; min-width: 0; }
+.md-typeset table:not([class]) th { background: var(--wash); color: var(--ink); white-space: nowrap; }
+
+/* 導入の計算例。2つの入力に対応する箱の数を表示する。 */
+.shipment:not([hidden]) {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  padding: 1.1rem 1.35rem;
+  margin: 1rem 0;
+  color: var(--ink);
+}
+.quantities { display: grid; gap: .5rem; }
+.quantities label {
+  display: grid;
+  grid-template-columns: auto 1fr 2.5em;
+  gap: .8rem;
+  align-items: center;
+  cursor: pointer;
+}
+.quantities span { text-align: right; font-variant-numeric: tabular-nums; }
+.quantities input {
+  width: 100%;
+  min-width: 0;
+  min-height: 32px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.result {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: .4rem;
+  border-left: 1px solid var(--line);
+  padding-left: 1.25rem;
+}
+.boxes { display: flex; height: 40px; width: 100%; justify-content: center; gap: 1%; }
+.boxes span { width: min(11.5%, 36px); background: url("box.svg") no-repeat center / contain; }
+.result output { font-weight: 500; }
+
+@media (max-width: 44.99em) {
+  .md-typeset h1 { font-size: 1.4rem; padding: 1.1rem 1rem .4rem; }
+  .md-typeset h1 + p { font-size: .83rem; padding: 1px 1rem 1.1rem; }
+  .md-typeset .highlight, .md-typeset .highlight > pre { margin-inline: 0; }
+  .md-typeset .highlight pre > code {
+    padding: .8rem 2rem .8rem .8rem;
+    border-radius: 12px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .md-typeset table:not([class]) :is(th, td) { padding: .4rem .3rem; }
+  .shipment:not([hidden]) { grid-template-columns: 1fr; padding: 1rem; gap: .8rem; }
+  .result { border: none; border-top: 1px solid var(--line); padding: .8rem 0 0; }
+}
+
+@media (max-width: 22em) {
+  .md-header__title { font-size: .76rem; margin-inline: .1rem; }
+  .md-typeset h1 { font-size: 1.2rem; }
+}

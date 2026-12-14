@@ -1,6 +1,9 @@
 # Lake のビルド結果と依存パッケージ
 /.lake/
 
+# MkDocs が生成する公開用 HTML
+/site/
+
 # Lean で直接生成したファイル
 *.olean
 *.olean.private

@@ -1,0 +1,5 @@
+{# 教材へのリンクだけを表示し、スター数やリリース情報を取得しない。 #}
+<a class="md-source" href="{{ config.repo_url }}" aria-label="GitHubで教材を開く">
+  <span class="md-source__icon md-icon">{% include ".icons/" ~ config.theme.icon.repo ~ ".svg" %}</span>
+  <span class="md-source__repository">{{ config.repo_name }}</span>
+</a>
