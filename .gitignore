@@ -1,0 +1,16 @@
+# Lake のビルド結果と依存パッケージ
+/.lake/
+
+# Lean で直接生成したファイル
+*.olean
+*.olean.private
+*.olean.server
+*.ilean
+
+# エディターと OS のローカル設定
+/.vscode/*
+!/.vscode/extensions.json
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
