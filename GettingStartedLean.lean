@@ -1,1 +1,10 @@
 import GettingStartedLean.Shipping
+import GettingStartedLean.Answers.Ch01
+import GettingStartedLean.Answers.Ch02
+import GettingStartedLean.Answers.Ch03
+import GettingStartedLean.Answers.Ch04
+import GettingStartedLean.Answers.Ch05
+import GettingStartedLean.Answers.Ch06
+import GettingStartedLean.Answers.Ch07
+import GettingStartedLean.Answers.Ch08
+import GettingStartedLean.Answers.Ch09

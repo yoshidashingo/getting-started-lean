@@ -1,77 +1,90 @@
 # 出荷数の上限を証明する
 
-出荷数を計算する関数をわざと書き換え、2つの実行例では見逃す誤りを見つけます。
+倉庫で出荷数を決める関数に、2通りの変更を加えます。
+同じエラーが出たとき、どちらも実装を元に戻すべきでしょうか。
 
-[環境を準備する](setup.md)の手順を終えたら、VS Codeで `getting-started-lean` フォルダーを開き、[GettingStartedLean/Shipping.lean](https://github.com/yoshidashingo/getting-started-lean/blob/main/GettingStartedLean/Shipping.lean) を選びます。
-以降のコマンドはすべてリポジトリのルートで実行します。
+[環境を準備する](setup.md)の手順を終えたら、VS Codeで `getting-started-lean` フォルダーを開きます。
+リポジトリのルートに `Practice` フォルダーを作り、[演習 Ch01.lean](exercises/Ch01.lean) を `docs/exercises/` から `Practice/` にコピーします。
+以降はコピーを編集し、コマンドはリポジトリのルートで実行します。
 
 ## 1. 具体的な注文で試す
 
-関数 `shipQty` は、注文数 `ordered` と在庫数 `stock` の小さい方を返します。
+注文数 `ordered` と在庫数 `stock` の小さい方を出荷します。
 どちらの引数も、0以上の整数を表す `Nat` 型です。
+`def` で関数に名前を付け、`:=` の右に返す値を書きます。
 
 ```lean4
 def shipQty (ordered stock : Nat) : Nat := min ordered stock
 ```
 
-次のコマンドでファイルを検査すると、`#eval` の行に書いた式の計算結果も表示されます。
+`#eval` は具体的な入力で式を計算します。
+まず3例の結果を予想し、次のコマンドでファイルを検査します。
 
 ```sh
-lake env lean GettingStartedLean/Shipping.lean
+lake env lean -DwarningAsError=true Practice/Ch01.lean
 ```
 
-| 式 | 注文数 | 在庫数 | 出荷数 |
+| 式 | 注文数 | 在庫数 | 最初の出荷数 |
 | --- | ---: | ---: | ---: |
 | `#eval shipQty 5 3` | 5 | 3 | 3 |
 | `#eval shipQty 2 3` | 2 | 3 | 2 |
+| `#eval shipQty 5 1` | 5 | 1 | 1 |
 
-## 2. すべての注文に共通する条件を読む
+出力には `#check` で調べた定理の型も含まれます。
+この後は変更のたびにファイルを保存し、同じコマンドを実行します。
 
-ファイルの末尾にある `theorem` は「どの注文数と在庫数についても、出荷数は在庫数以下」という条件を表しています。
+## 2. 証明したい式と手元の定理を比べる
+
+`theorem` は、どの注文数と在庫数についても、出荷数が在庫数以下になることを表しています。
 
 ```lean4
-theorem shipQty_le_stock (ordered stock : Nat) :
-    shipQty ordered stock ≤ stock := by
+theorem shipQty_le_stock (ordered stock : Nat) : shipQty ordered stock ≤ stock := by
   exact Nat.min_le_right ordered stock
 ```
 
-`shipQty` の定義を当てはめると、証明したい式は `min ordered stock ≤ stock` になります。
+`by` の直後にカーソルを置くと、VS CodeのLean Infoviewに証明の状態が表示されます。
+`⊢` の右側にある、これから証明する式を**ゴール**と呼びます。
+`shipQty` の定義を当てはめると、ゴールは `min ordered stock ≤ stock` です。
+
 Leanには「2つの自然数の小さい方は、右側の引数以下である」という定理 `Nat.min_le_right` があります。
-`exact` は、この定理に `ordered` と `stock` を渡した結果をそのまま証明に使います。
+`exact` は、この定理に `ordered` と `stock` を渡した結果をそのまま証明として使います。
 
-## 3. 在庫が少ないときの誤りを見つける
+## 3. 在庫が少ないときの計算を変える
 
-`shipQty` の定義を次の1行に置き換えて保存し、もう一度 `lake env lean GettingStartedLean/Shipping.lean` を実行します。
+`shipQty` の定義だけを次の1行に置き換えます。
 
 ```lean4
 def shipQty (ordered stock : Nat) : Nat := min ordered (max stock 3)
 ```
 
-在庫が3個のときは `max stock 3` も3なので、先ほどの計算結果はどちらも変わりません。
-一方、`exact` の行では `error: Type mismatch` と表示されます。
-`Nat.min_le_right ordered stock` が示すのは `min ordered stock ≤ stock` です。
-書き換えた関数で証明したい式は `min ordered (max stock 3) ≤ stock` なので、同じ証明は使えません。
+`exact` の行に `Type mismatch` と表示されたら、エラーの中で手元の定理が示す式と、Leanが要求する式を探します。
+どちらの式に `max stock 3` が含まれていますか。
 
-在庫が1個ならどうなるでしょうか。
-2つの `#eval` の下に次の行を加えて保存し、同じコマンドで確かめてください。
+次に、最初の2例の結果と3例目の結果を変更前と比べます。
+在庫を超えて出荷する入力を見つけたら、注文数、在庫数、実際の出荷数を検証メモに残します。
+このように、ある条件が成り立たない具体的な入力を**反例**と呼びます。
+元の定義に戻し、検査が通ることを確かめてから次に進んでください。
+
+## 4. 引数を交換する
+
+今度は `min` に渡す2つの値を入れ替えます。
+証明はまだ変更しません。
 
 ```lean4
-#eval shipQty 5 1
+def shipQty (ordered stock : Nat) : Nat := min stock ordered
 ```
 
-在庫が1個しかないのに出荷数は3個です。
-このように、条件が成り立たない具体的な入力を**反例**と呼びます。
+同じエラーが表示されても、3例の結果はどうでしょうか。
+`#check Nat.min_le_left` の出力を読み、在庫が `min` の左右のどちらにあるかに合わせて `exact` の行を直します。
+続いて、末尾の `example` の2行から先頭の `-- ` を外し、`...` を埋めます。
+`Nat.min_comm` を使い、すべての注文で元の実装と同じ出荷数になることを証明してください。
 
-## 4. 修正して証明を確かめる
+## 5. 修正の根拠を説明する
 
-`(max stock 3)` を `stock` に置き換えて、元の定義 `min ordered stock` に戻します。
-ファイルを保存して次のコマンドを実行してください。
-追加した例の出荷数が1になり、証明の検査も通れば演習は完了です。
+検査をもう一度実行し、3つの出荷数と2つの証明を確かめます。
+「在庫を最低3個とみなす変更」と「引数を交換する変更」のそれぞれで、何を根拠にどこを直したか、検証メモに書いてください。
+さらに、出荷数の上限を守っていても、出荷数が少なすぎることはないか考えます。
 
-```sh
-lake build --wfail
-```
+**参考教材**　[Theorem Proving in Lean 4 §5.2](https://lean-lang.org/theorem_proving_in_lean4/Tactics/#basic-tactics)で `exact` の使い方を、[Mathematics in Lean 日本語訳 §1.2](https://s-taiga.github.io/MIL_ja/C01_Introduction.html#id3)で証明の状態を追う方法を確認できます。
 
-この証明で保証できるのは、`shipQty` が返す値が在庫数以下であることです。
-たとえば、常に0を返す関数でもこの条件は満たせます。
-「在庫が十分なら注文数と同じだけ出荷する」ことを確かめるには、別の条件を書いて証明する必要があります。
+[第1章のヒント](hints.md#第1章-出荷数)　[解答例](answers.md#第1章-出荷数)　[第2章へ進む](curriculum.md#第2章-出荷数が少なすぎる実装を見抜く)

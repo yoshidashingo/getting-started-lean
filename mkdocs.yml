@@ -1,5 +1,5 @@
 site_name: Lean 4で学ぶ形式検証
-site_description: 出荷数が在庫数を超えないことを、Lean 4で証明する入門ハンズオンです。
+site_description: 出荷数の上限から一括注文まで、Lean 4で実装の誤りを探し、仕様を見直す全9章のハンズオンです。
 site_url: https://yoshidashingo.github.io/getting-started-lean/
 repo_url: https://github.com/yoshidashingo/getting-started-lean
 repo_name: getting-started-lean
@@ -7,8 +7,11 @@ edit_uri: ""
 
 nav:
   - はじめに: index.md
+  - カリキュラム: curriculum.md
   - 環境を準備する: setup.md
-  - 出荷数の上限を証明する: shipping.md
+  - 第1章の詳しい手順: shipping.md
+  - 演習のヒント: hints.md
+  - 解答例と検証メモ: answers.md
 
 theme:
   name: material
@@ -52,6 +55,10 @@ markdown_extensions:
       permalink: true
       slugify: !!python/object/apply:pymdownx.slugs.slugify {kwds: {case: lower}}
   - tables
+  - md_in_html
+  - pymdownx.snippets:
+      base_path: [GettingStartedLean/Answers]
+      check_paths: true
   - pymdownx.highlight
   - pymdownx.superfences
 
