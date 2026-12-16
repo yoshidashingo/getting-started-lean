@@ -1,5 +1,3 @@
-import Std
-
 namespace GettingStartedLean
 
 -- 残数0での成功と、在庫不足での失敗を区別します。

@@ -1,5 +1,3 @@
-import Std
-
 namespace GettingStartedLean
 
 -- 確保可能数が3個のとき、2つの結果から成否を読み取れますか。
