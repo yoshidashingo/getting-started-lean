@@ -41,6 +41,8 @@ theorem batch_total (s : Stock) (qs : List Nat) : total (batch s qs).2 = total s
 
 example : run ⟨5, 0⟩ [.hold 4, .hold 3] = ⟨1, 4⟩ := by decide
 example : batch ⟨5, 0⟩ [] = (true, ⟨5, 0⟩) := by decide
+example : batch ⟨0, 2⟩ [0] = (true, ⟨0, 2⟩) := by decide
+example : batch ⟨0, 2⟩ [0, 0] = (true, ⟨0, 2⟩) := by decide
 example : batch ⟨5, 0⟩ [2, 2] = (true, ⟨1, 4⟩) := by decide
 example : batch ⟨5, 0⟩ [2, 3] = (true, ⟨0, 5⟩) := by decide
 example : batch ⟨5, 0⟩ [4, 3] = (false, ⟨5, 0⟩) := by decide

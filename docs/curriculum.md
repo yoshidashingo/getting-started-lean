@@ -281,5 +281,7 @@ total (run s ops) = total s
 lake env lean -DwarningAsError=true Practice/Ch09.lean
 ```
 
+**任意演習**　提出用のコピーを保存したら、[固定の採点条件を使う演習](answers.md#固定の採点条件を使う任意演習)へ進めます。提出物だけを差し替え、実装と同時に証明すべき条件を弱めた案を見破ります。AIツールを使わなくても、配布の3例で再現できます。
+
 **参考教材**　[The Hitchhiker’s Guide to Logical Verification 演習5 問1](https://github.com/lean-forward/logical_verification_2026/blob/main/lean/LoVe/LoVe05_FunctionalProgramming_ExerciseSheet.lean#L31-L74)では、先に一般化した補題を証明してから目的の等式を導きます。
 [Functional Programming in Lean 第8章](https://lean-lang.org/functional_programming_in_lean/Programming___-Proving___-and-Performance/)では、単純な実装を基準に別の実装の正しさを示す考え方を学べます。
