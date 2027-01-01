@@ -158,7 +158,7 @@ Aの通知が重複した場合に期待する結果は、Bの1個を残した `
 <summary>採点基準と追加テストを開く</summary>
 
 **受け入れ例**　最初の4件に加え、すでに引当済みの在庫がある例を自分で1件以上作ります。
-下の表の最後の2行は採点用です。
+引当済みの在庫と数量0の境界は、表の最後の4行で確認します。
 
 | 初期状態 | 各店舗の注文数 | 受付 | 処理後の状態 |
 | --- | --- | --- | --- |
@@ -168,6 +168,8 @@ Aの通知が重複した場合に期待する結果は、Bの1個を残した `
 | (5, 0) | `[4, 3]` | 失敗 | (5, 0) |
 | (5, 2) | `[4, 3]` | 失敗 | (5, 2) |
 | (5, 2) | `[2, 2]` | 成功 | (1, 6) |
+| (0, 2) | `[0]` | 成功 | (0, 2) |
+| (0, 2) | `[0, 0]` | 成功 | (0, 2) |
 
 **一般的な条件**　明細の合計を `q = qs.sum` とし、任意の初期状態 `s` と注文リスト `qs` について、次の4つを証明します。
 
@@ -188,6 +190,38 @@ Aの通知が重複した場合に期待する結果は、Bの1個を残した `
 証明の省略や新しい公理への依存がないかもコードで確認します。
 
 </details>
+
+### 固定の採点条件を使う任意演習
+
+[採点ファイル](assessment/Ch09.lean)には、上の受け入れ例と4つの一般的な条件が固定されています。採点を比べる間はこのファイルを保存したまま、渡す提出ファイルだけを切り替えます。
+採点する提出物は `GettingStartedLean` 名前空間内に `batch` と4つの定理 `batch_success_iff`、`batch_success`、`batch_failure`、`batch_total` を用意します。自分の実装で別の定理名を使った場合は、提出用のコピーで名前を揃えます。
+
+リポジトリのルートで、`lake build` が成功してから Bash で実行します。
+
+```sh
+bash docs/assessment/check-ch09.sh GettingStartedLean/Answers/Ch09.lean
+bash docs/assessment/check-ch09.sh Practice/Ch09.lean
+```
+
+スクリプトは提出物を一時フォルダにコピーし、提出物がLeanで検査できるか、固定の受け入れ例と定理の型を満たすかを順に確認します。定理が足りない場合も不合格になります。
+最後に `#print axioms` の出力で、証明が依存する公理を読みます。Lean標準の `propext`、`Quot.sound`、`Classical.choice` 以外に依存していれば、スクリプトは失敗します。
+型の不一致と一緒に `sorryAx` が表示されたら、まずその型の不一致を確認します。Leanが検査を続けるために、証明できなかった箇所を一時的に補った場合にも表示されます。
+
+次に、各コマンドを一つずつ実行します。3例とも提出物だけのLean検査は成功するので、固定の採点がどこで失敗するかを確認します。
+
+```sh
+bash docs/assessment/check-ch09.sh docs/assessment/AlwaysReject.lean
+bash docs/assessment/check-ch09.sh docs/assessment/PartialHold.lean
+bash docs/assessment/check-ch09.sh docs/assessment/UsesHeldStock.lean
+```
+
+| 提出例 | どこを弱めたか | 固定の採点で見つかる条件 |
+| --- | --- | --- |
+| [いつも断る](assessment/AlwaysReject.lean) | 成功時の含意だけを証明し、空の注文も断る | 受け入れ例 `[]`、`[0]`、`[0, 0]` と、受付成功と在庫条件の同値性 |
+| [断っても一部を引き当てる](assessment/PartialHold.lean) | 失敗時の状態の一致を、合計の一致に弱める | `(5, 0)` への `[4, 3]` と、失敗時の状態の一致 |
+| [引当済みの在庫も判定に使う](assessment/UsesHeldStock.lean) | 成功条件を `qs.sum ≤ total s` に置き換える | `(5, 2)` への `[4, 3]` と、受付成功と未引当の在庫条件の同値性 |
+
+`AlwaysReject.lean` では、成功した場合だけの定理と在庫の合計を保つ定理が通っても、業務上の条件は満たせません。失敗した式を一つ検証メモに写し、元の条件を保ったまま実装や証明をどう直すかを説明します。
 
 <details markdown="1">
 <summary>Ch09.lean の解答を読む</summary>

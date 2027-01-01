@@ -31,10 +31,12 @@ lake env lean -DwarningAsError=true Practice/Ch01.lean
 ```
 
 `lake build` の対象は教材本体と解答例です。
-未完成の演習や `Practice/` は自動では検査されません。
+GitHub Actionsは別の手順で配布用の `docs/exercises/*.lean` も検査します。受講者の `Practice/` と、まだ書いていない証明の完成度は各章の手順で確かめます。
 第5章以降の演習は前章の解答を読み込むので、各章を独立して進められます。
 
 ## 最終課題を教材と一緒に検査する
+
+第9章の提出物を固定の受け入れ例と4つの条件で採点するには、[任意演習](docs/answers.md#固定の採点条件を使う任意演習)に沿って `bash docs/assessment/check-ch09.sh Practice/Ch09.lean` を実行します。
 
 第9章の提出物もカーネルで再検査する場合、完成した `Practice/Ch09.lean` を `GettingStartedLean/Submission.lean` にコピーします。
 解答例と名前が衝突しないよう、コピーの冒頭と末尾の `namespace GettingStartedLean` と `end GettingStartedLean` の名前をそれぞれ `GettingStartedLean.Submission` に変更します。
@@ -50,11 +52,12 @@ lake env leanchecker
 新しい演習は [docs/exercises/](docs/exercises/) に、解答例は [GettingStartedLean/Answers/](GettingStartedLean/Answers/) に置きます。
 [GettingStartedLean.lean](GettingStartedLean.lean) に解答モジュールの `import` を追加します。
 教材サイトは `pymdownx.snippets` を使い、解答のLeanファイルを [docs/answers.md](docs/answers.md) に読み込みます。
-演習の配布版は `lake build` の後に `lake env lean -DwarningAsError=true docs/exercises/Ch01.lean` のように個別に検査します。
+演習の配布版をまとめて確認するには、`lake build` の後で `bash .github/scripts/check-exercises.sh` を実行します。検査する本数とファイル名が表示され、対象が一つもない場合や、警告やエラーが出たファイルがある場合は失敗します。
 
 [GitHub Actions](.github/workflows/lean.yml) では、プルリクエストと `main` へのプッシュ時に `lake build --wfail` を実行します。
 このオプションを付けると、証明を省略する `sorry` などで警告が出た場合もビルドが失敗します。
 ビルド後には `lake env leanchecker` で各モジュールの宣言をLeanのカーネルに再検査させます。
+配布用の演習は同じCIで `lake env lean -DwarningAsError=true` を使ってファイルごとに検査します。
 
 教材の説明は `docs/` に置き、`mkdocs.yml` のナビゲーションにも追加します。
 GitHub Pagesは、`main` のサイトビルドとLeanの検証が成功したときにのみ公開します。

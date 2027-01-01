@@ -22,6 +22,10 @@ jobs:
           build-args: "--wfail"
           leanchecker: "true"
           use-github-cache: "false"
+      - name: 配布用の演習を検査する
+        run: bash .github/scripts/check-exercises.sh
+      - name: 第9章の解答例を固定の採点条件で検査する
+        run: bash docs/assessment/check-ch09.sh GettingStartedLean/Answers/Ch09.lean
 
   site:
     name: Build course
