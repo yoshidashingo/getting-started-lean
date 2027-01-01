@@ -76,3 +76,7 @@ uv run --python 3.12 --with-requirements requirements-site.txt mkdocs serve
 ```sh
 uv run --python 3.12 --with-requirements requirements-site.txt mkdocs build --strict
 ```
+
+## ライセンス
+
+[MITライセンス](LICENSE)です。
