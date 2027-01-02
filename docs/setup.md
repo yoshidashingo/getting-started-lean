@@ -23,4 +23,4 @@ lake build
 続いて、Leanのビルドツール **Lake** が教材をビルドします。
 `Build completed successfully` と表示されたら準備完了です。
 
-準備ができたら、[出荷数の上限を証明する](shipping.md)へ進みます。
+準備ができたら、[学習の進め方](curriculum.md#学習の進め方)を読んでから、[出荷数の上限を証明する](shipping.md)へ進みます。

@@ -1,6 +1,7 @@
 # Lean 4で学ぶ形式検証
 
 プログラムが満たすべき条件をLean 4で書き、その証明をLeanに検査させるハンズオン教材です。
+証明の対象はLeanで書いたモデルで、別の言語の本番コードを直接検査するものではありません。
 Leanを初めて使う方を対象にしています。
 
 [教材サイトを開く](https://yoshidashingo.github.io/getting-started-lean/)
@@ -9,8 +10,9 @@ Leanを初めて使う方を対象にしています。
 出荷数の上限から一括注文の受付まで、各章で誤実装や証明の失敗を再現し、仕様を見直します。
 
 1. [はじめに](docs/index.md)と[環境を準備する](docs/setup.md)を読みます。
-2. [第1章の詳しい手順](docs/shipping.md)に沿って、[演習ファイル](docs/exercises/)のコピーで実験します。
-3. 各章の[段階的なヒント](docs/hints.md)を必要に応じて開き、最後に[検証メモ](docs/answers.md)と[解答コード](GettingStartedLean/Answers/)を参照します。
+2. [学習の進め方](docs/curriculum.md#学習の進め方)で、検証メモに残すことと[演習ファイルの使い方](docs/curriculum.md#演習ファイルの使い方)を確かめます。
+3. [第1章の詳しい手順](docs/shipping.md)に沿って、[演習ファイル](docs/exercises/)のコピーで実験します。
+4. 各章の[段階的なヒント](docs/hints.md)を必要に応じて開き、最後に[検証メモ](docs/answers.md)と[解答コード](GettingStartedLean/Answers/)を参照します。
 
 ## クイックスタート
 
@@ -58,6 +60,7 @@ lake env leanchecker
 このオプションを付けると、証明を省略する `sorry` などで警告が出た場合もビルドが失敗します。
 ビルド後には `lake env leanchecker` で各モジュールの宣言をLeanのカーネルに再検査させます。
 配布用の演習は同じCIで `lake env lean -DwarningAsError=true` を使ってファイルごとに検査します。
+第9章の固定採点では、解答例の合格を `bash docs/assessment/check-ch09.sh GettingStartedLean/Answers/Ch09.lean` で、`docs/assessment/` の誤答例が想定した理由で不合格になることを `bash .github/scripts/check-rejected.sh` で確かめます。
 
 教材の説明は `docs/` に置き、`mkdocs.yml` のナビゲーションにも追加します。
 GitHub Pagesは、`main` のサイトビルドとLeanの検証が成功したときにのみ公開します。
