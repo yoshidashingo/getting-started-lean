@@ -9,8 +9,9 @@ Leanを初めて使う方を対象にしています。
 出荷数の上限から一括注文の受付まで、各章で誤実装や証明の失敗を再現し、仕様を見直します。
 
 1. [はじめに](docs/index.md)と[環境を準備する](docs/setup.md)を読みます。
-2. [第1章の詳しい手順](docs/shipping.md)に沿って、[演習ファイル](docs/exercises/)のコピーで実験します。
-3. 各章の[段階的なヒント](docs/hints.md)を必要に応じて開き、最後に[検証メモ](docs/answers.md)と[解答コード](GettingStartedLean/Answers/)を参照します。
+2. [学習の進め方](docs/curriculum.md#学習の進め方)で、検証メモに残すことと[演習ファイルの使い方](docs/curriculum.md#演習ファイルの使い方)を確かめます。
+3. [第1章の詳しい手順](docs/shipping.md)に沿って、[演習ファイル](docs/exercises/)のコピーで実験します。
+4. 各章の[段階的なヒント](docs/hints.md)を必要に応じて開き、最後に[検証メモ](docs/answers.md)と[解答コード](GettingStartedLean/Answers/)を参照します。
 
 ## クイックスタート
 
