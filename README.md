@@ -60,7 +60,7 @@ lake env leanchecker
 このオプションを付けると、証明を省略する `sorry` などで警告が出た場合もビルドが失敗します。
 ビルド後には `lake env leanchecker` で各モジュールの宣言をLeanのカーネルに再検査させます。
 配布用の演習は同じCIで `lake env lean -DwarningAsError=true` を使ってファイルごとに検査します。
-第9章の固定採点は、解答例が合格することと、`docs/assessment/` の誤答例が想定した理由で不合格になることを `bash .github/scripts/check-rejected.sh` などで確かめます。
+第9章の固定採点では、解答例の合格を `bash docs/assessment/check-ch09.sh GettingStartedLean/Answers/Ch09.lean` で、`docs/assessment/` の誤答例が想定した理由で不合格になることを `bash .github/scripts/check-rejected.sh` で確かめます。
 
 教材の説明は `docs/` に置き、`mkdocs.yml` のナビゲーションにも追加します。
 GitHub Pagesは、`main` のサイトビルドとLeanの検証が成功したときにのみ公開します。
