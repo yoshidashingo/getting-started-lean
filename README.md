@@ -1,6 +1,7 @@
 # Lean 4で学ぶ形式検証
 
 プログラムが満たすべき条件をLean 4で書き、その証明をLeanに検査させるハンズオン教材です。
+証明の対象はLeanで書いたモデルで、別の言語の本番コードを直接検査するものではありません。
 Leanを初めて使う方を対象にしています。
 
 [教材サイトを開く](https://yoshidashingo.github.io/getting-started-lean/)
