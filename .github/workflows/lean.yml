@@ -26,6 +26,8 @@ jobs:
         run: bash .github/scripts/check-exercises.sh
       - name: 第9章の解答例を固定の採点条件で検査する
         run: bash docs/assessment/check-ch09.sh GettingStartedLean/Answers/Ch09.lean
+      - name: 第9章の誤答例が想定した理由で不合格になることを確認する
+        run: bash .github/scripts/check-rejected.sh
 
   site:
     name: Build course

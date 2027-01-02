@@ -204,15 +204,24 @@ bash docs/assessment/check-ch09.sh Practice/Ch09.lean
 ```
 
 スクリプトは提出物を一時フォルダにコピーし、提出物がLeanで検査できるか、固定の受け入れ例と定理の型を満たすかを順に確認します。定理が足りない場合も不合格になります。
+
+定理の文が同じでも、文に出てくる語の定義が変われば意味は変わります。
+そこで採点ファイルは、定理の文だけでなく `Stock`、`total`、`Action`、`step`、`run` の定義元が教材の `GettingStartedLean.Answers` であることも確かめます。
+固定しているのは、受け入れ例、4つの定理の文、この5つの定義元、使ってよい公理です。`batch` の実装と証明の書き方は自由です。
+
 最後に `#print axioms` の出力で、証明が依存する公理を読みます。Lean標準の `propext`、`Quot.sound`、`Classical.choice` 以外に依存していれば、スクリプトは失敗します。
 型の不一致と一緒に `sorryAx` が表示されたら、まずその型の不一致を確認します。Leanが検査を続けるために、証明できなかった箇所を一時的に補った場合にも表示されます。
 
-次に、各コマンドを一つずつ実行します。3例とも提出物だけのLean検査は成功するので、固定の採点がどこで失敗するかを確認します。
+提出ファイルは、採点の前にLeanがそのまま処理します。Leanのファイルは処理中にプログラムを実行できるので、信頼できない提出物は、手元の環境ではなく隔離した環境で扱ってください。
+この採点は書き間違いや条件の弱めすぎを見つけるためのもので、採点をだまそうとする提出物は防げません。詳しくは[Leanリファレンスの証明の検証の章](https://lean-lang.org/doc/reference/latest/ValidatingProofs/)を参照してください。
+
+次に、各コマンドを一つずつ実行します。4例とも提出物だけのLean検査は成功するので、固定の採点がどこで失敗するかを確認します。
 
 ```sh
 bash docs/assessment/check-ch09.sh docs/assessment/AlwaysReject.lean
 bash docs/assessment/check-ch09.sh docs/assessment/PartialHold.lean
 bash docs/assessment/check-ch09.sh docs/assessment/UsesHeldStock.lean
+bash docs/assessment/check-ch09.sh docs/assessment/RedefinesTotal.lean
 ```
 
 | 提出例 | どこを弱めたか | 固定の採点で見つかる条件 |
@@ -220,6 +229,7 @@ bash docs/assessment/check-ch09.sh docs/assessment/UsesHeldStock.lean
 | [いつも断る](assessment/AlwaysReject.lean) | 成功時の含意だけを証明し、空の注文も断る | 受け入れ例 `[]`、`[0]`、`[0, 0]` と、受付成功と在庫条件の同値性 |
 | [断っても一部を引き当てる](assessment/PartialHold.lean) | 失敗時の状態の一致を、合計の一致に弱める | `(5, 0)` への `[4, 3]` と、失敗時の状態の一致 |
 | [引当済みの在庫も判定に使う](assessment/UsesHeldStock.lean) | 成功条件を `qs.sum ≤ total s` に置き換える | `(5, 2)` への `[4, 3]` と、受付成功と未引当の在庫条件の同値性 |
+| [合計の定義を差し替える](assessment/RedefinesTotal.lean) | `total` を、いつも0を返す関数として定義し直す | `total` などの定義元 |
 
 `AlwaysReject.lean` では、成功した場合だけの定理と在庫の合計を保つ定理が通っても、業務上の条件は満たせません。失敗した式を一つ検証メモに写し、元の条件を保ったまま実装や証明をどう直すかを説明します。
 

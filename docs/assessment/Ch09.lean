@@ -3,6 +3,15 @@ import Lean
 
 namespace GettingStartedLean.Grading
 
+-- 定理の文に出てくる語と、注文履歴の定義が教材のものかを先に確かめます。
+run_cmd do
+  let env ← Lean.getEnv
+  let definitions := [``Stock, ``total, `GettingStartedLean.Action, `GettingStartedLean.step, `GettingStartedLean.run]
+  for decl in definitions do
+    let source := (env.getModuleIdxFor? decl).map (fun idx => env.header.moduleNames[idx.toNat]!)
+    unless source.any (fun name => Lean.Name.isPrefixOf `GettingStartedLean.Answers name) do
+      Lean.logError m!"{decl} の定義元が教材ではありません。GettingStartedLean.Answers の定義を使ってください。"
+
 -- このファイルの式を固定し、Candidate だけを差し替えます。
 theorem acceptance_empty : batch ⟨5, 0⟩ [] = (true, ⟨5, 0⟩) := by decide
 theorem acceptance_zero : batch ⟨0, 2⟩ [0] = (true, ⟨0, 2⟩) := by decide
